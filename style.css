@@ -1,0 +1,148 @@
+@charset "UTF-8";
+/* 基本重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden; /* 防止裝飾方塊導致左右晃動 */
+}
+
+/* 導覽列 */
+nav {
+  background-color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  justify-content: center;
+}
+
+nav ul li {
+  margin: 1rem;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: black;
+}
+
+/* 主容器 */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 第一區塊 */
+section.main-area {
+  min-height: 70vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.info {
+  flex: 1 1 400px; /* 寬度至少400px，不夠就換行 */
+  padding: 1rem;
+}
+
+.info h1 {
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
+.img-area {
+  flex: 1 1 400px;
+  display: flex;
+  justify-content: center;
+}
+
+.img-area img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+/* 關於我 */
+section.about-me {
+  background-color: rgba(255, 196, 0, 0.1);
+  padding: 4rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+section.description {
+  width: 90%;
+  max-width: 800px;
+}
+
+/* 履歷區塊 */
+section.resume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 2rem 0;
+}
+
+section.table {
+  flex: 1 1 500px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+tr {
+  border-bottom: 1px solid #ddd;
+}
+td {
+  padding: 1rem;
+}
+
+/* 裝飾方塊 - 建議在手機版隱藏 */
+.picture {
+  flex: 1 1 300px;
+  position: relative;
+}
+
+.picture img {
+  width: 100%;
+  height: auto;
+}
+
+.greenRect,
+.greenRect2,
+.greenRect3 {
+  position: absolute;
+  z-index: -1;
+  border: 5px solid rgba(255, 196, 0, 0.2);
+}
+
+/* 手機版調整 */
+@media (max-width: 768px) {
+  .info h1 {
+    font-size: 2rem;
+  }
+  .greenRect,
+  .greenRect2,
+  .greenRect3 {
+    display: none;
+  } /* 隱藏亂跑的方塊 */
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+}

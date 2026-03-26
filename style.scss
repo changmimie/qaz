@@ -1,0 +1,212 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: normal;
+}
+body {
+  //   overflow: hidden;
+  nav {
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    ul {
+      display: flex;
+      li {
+        list-style-type: none;
+        margin: 1rem;
+        a {
+          text-decoration: none;
+          color: black;
+          transition: all 0.1s ease;
+          &:hover {
+            color: rgba(255, 196, 0, 0.895);
+          }
+        }
+      }
+    }
+  }
+  main {
+    div.container {
+      max-width: 1100px; /* 可改 960–1200 */
+      margin-inline: auto; /* 置中 */
+      padding-inline: clamp(16px, 4vw, 32px);
+    }
+    section.main-area {
+      min-height: 70vh;
+      background-color: white;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+
+      div.info {
+        flex-basis: 450%;
+        flex: 1 1 50%;
+        padding: 1rem;
+        h1 {
+          font-size: 3.5rem;
+        }
+        h2 {
+          font-size: 1rem;
+        }
+        a {
+          color: white;
+          padding: 0.25rem 1rem;
+          font-size: 1rem;
+          border-radius: 1rem;
+          text-decoration: none;
+          display: inline-block;
+          transition: all 0.2s ease;
+          margin-top: 1.5rem;
+          font-weight: 500;
+          background-color: rgba(255, 196, 0, 0.895);
+
+          &:hover {
+            transform: scale(1.2);
+          }
+        }
+      }
+
+      div.img-area {
+        flex-basis: 450%;
+        flex: 1 1 50%;
+        img {
+          width: 100%;
+          max-width: 420px;
+        }
+      }
+    }
+    section.about-me {
+      background-color: rgba(255, 196, 0, 0.284);
+      padding: 5rem 0rem;
+      display: flex;
+      justify-content: center;
+
+      section.description {
+        width: 50%;
+        text-align: left;
+        h2 {
+          font-size: 2rem;
+          font-weight: 500;
+        }
+        .progress-bar-area {
+          p {
+            margin-top: 1rem;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+    section.resume {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 2rem 0;
+      gap: 24px;
+
+      section.table {
+        flex: 1 0 calc(60% - 12px);
+        padding: 2rem;
+        box-sizing: border-box;
+        table {
+          border-collapse: collapse;
+          tr {
+            border-bottom: 2px solid grey;
+            transition: all 0.2s ease;
+            &:hover {
+              background-color: rgba(255, 196, 0, 0.284);
+            }
+            td {
+              padding: 1rem;
+            }
+          }
+        }
+      }
+
+      section.picture {
+        flex: 1 1 calc(40% - 12px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+        position: relative;
+        img {
+          max-width: 100%;
+          height: auto;
+          display: block;
+        }
+        div.greenRect {
+          position: absolute;
+          top: 30px;
+          left: 8px;
+          z-index: -1;
+
+          width: 30vw;
+          height: 90vh;
+          border: 10px solid rgba(255, 196, 0, 0.284);
+        }
+        div.greenRect2 {
+          position: absolute;
+          top: 300px;
+          left: -300px;
+          z-index: -1;
+
+          width: 50vw;
+          height: 40vh;
+          border: 10px solid rgba(255, 196, 0, 0.284);
+        }
+        div.greenRect3 {
+          position: absolute;
+          top: 0px;
+          left: -100px;
+          z-index: -1;
+
+          width: 50vw;
+          height: 40vh;
+          border: 10px solid rgba(255, 196, 0, 0.284);
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 800px) {
+  body {
+    main {
+      section.about-me {
+        section.description {
+          width: 80%;
+        }
+      }
+      section.resume {
+        overflow: auto;
+        section.picture {
+          div.greenRect,
+          div.greenRect2,
+          div.greenRect3 {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  body {
+    nav {
+      position: static;
+      ul {
+        flex-direction: column;
+      }
+    }
+  }
+}
